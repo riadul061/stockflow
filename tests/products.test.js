@@ -43,6 +43,14 @@ test('cannot delete a product that is in an open order', () => {
   assert.equal(store.getState().orders[0].items[0].name, 'Test Widget');
 });
 
+test('category spelling is reused, but a lone category can be re-capitalised', () => {
+  const { store, product } = storeWithProduct({ category: 'tools' });
+  updateProduct(store, product.id, sample({ category: 'Tools' }));
+  assert.equal(store.getState().products[0].category, 'Tools');
+  const second = createProduct(store, sample({ sku: 'TW-2', category: 'TOOLS' }));
+  assert.equal(second.category, 'Tools');
+});
+
 test('search, category filter and sorting', () => {
   const store = newStore();
   createProduct(store, sample({ name: 'Alpha', sku: 'AA-1', price: '30', stock: '1' }));

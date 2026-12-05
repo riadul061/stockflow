@@ -35,7 +35,8 @@ export function validateProduct(input, products, { existingId = null } = {}) {
   }
 
   // Reuse the existing spelling so "audio" and "Audio" do not become two categories.
-  const match = products.find((p) => p.category.toLowerCase() === category.toLowerCase());
+  // The product being edited is ignored, so its own capitalisation can still be corrected.
+  const match = products.find((p) => p.id !== existingId && p.category.toLowerCase() === category.toLowerCase());
   if (match) data.category = match.category;
 
   return { data, errors };

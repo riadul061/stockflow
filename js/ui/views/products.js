@@ -6,7 +6,7 @@ import {
 import { createProduct, updateProduct, deleteProduct, filterProducts, categoriesOf } from '../../core/products.js';
 import { findProduct } from '../../core/inventory.js';
 import { previewProductImport, importProducts, reports, PRODUCT_COLUMNS, toCsv } from '../../core/csv.js';
-import { formatMoney } from '../../core/utils.js';
+import { AppError, formatMoney } from '../../core/utils.js';
 
 const MAX_FILE_BYTES = 1_000_000;
 
@@ -75,7 +75,7 @@ function openImport(store) {
     if (!file) return;
     setHtml(preview, html`<p class="loading"><span class="spinner"></span> Reading file…</p>`);
     try {
-      if (file.size > MAX_FILE_BYTES) throw new Error('too large');
+      if (file.size > MAX_FILE_BYTES) throw new AppError('The file is larger than 1 MB.');
       text = await file.text();
       const { valid, invalid } = previewProductImport(text, store.getState().products);
       setHtml(preview, html`
@@ -85,7 +85,7 @@ function openImport(store) {
           <button type="button" class="btn btn-primary" data-import ${valid.length ? '' : html`disabled`}>Import ${valid.length} product(s)</button>
         </div>`);
     } catch (error) {
-      const message = error.message === 'too large' ? 'The file is larger than 1 MB.' : error.message;
+      const message = error instanceof AppError ? error.message : 'The file could not be read.';
       setHtml(preview, html`<p class="form-error">${message}</p>`);
     }
   });

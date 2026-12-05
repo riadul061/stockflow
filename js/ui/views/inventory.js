@@ -79,7 +79,10 @@ function openDecreaseForm(store, productId) {
       message: `Remove ${amount} unit(s) of ${product.name}?`,
       confirmLabel: 'Remove stock',
     });
-    if (ok && attempt(() => adjustStock(store, productId, { ...values, direction: 'decrease' }), 'Stock updated.')) dialog.close();
+    if (ok && attempt(() => adjustStock(store, productId, { ...values, direction: 'decrease' }))) {
+      dialog.close(); // close first: a message shown inside this dialog would vanish with it
+      toast('Stock updated.');
+    }
   });
 }
 
