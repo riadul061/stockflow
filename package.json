@@ -1,0 +1,11 @@
+{
+  "name": "stockflow",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Smart Inventory & Order Management System (vanilla JS)",
+  "scripts": {
+    "start": "python3 -m http.server 8080",
+    "test": "node --test"
+  }
+}
