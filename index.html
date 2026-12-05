@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="StockFlow: inventory and order management demo">
+  <title>StockFlow</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230f766e'/><path d='M8 11h16M8 16h12M8 21h8' stroke='white' stroke-width='3' stroke-linecap='round'/></svg>">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#dashboard">Stock<span>Flow</span></a>
+    <nav aria-label="Main">
+      <a href="#dashboard">Dashboard</a>
+      <a href="#products">Products</a>
+      <a href="#inventory">Inventory</a>
+      <a href="#orders">Orders</a>
+      <a href="#activity">Activity</a>
+    </nav>
+  </aside>
+  <div class="content">
+    <header class="topbar">
+      <h1 id="page-title">Dashboard</h1>
+      <div class="button-row">
+        <button class="btn btn-small" id="theme-toggle" type="button">Dark mode</button>
+        <button class="btn btn-small" id="reset-data" type="button">Demo data</button>
+        <button class="btn btn-small btn-danger-outline" id="clear-data" type="button">Clear data</button>
+      </div>
+    </header>
+    <main id="view">
+      <p class="loading" role="status"><span class="spinner"></span> Loading StockFlow…</p>
+      <noscript><p class="empty">StockFlow needs JavaScript.</p></noscript>
+    </main>
+  </div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
